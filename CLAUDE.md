@@ -36,6 +36,7 @@ cp .env.example .env
 ### Dependencies
 
 Core dependencies (see requirements.txt):
+
 - fastapi==0.104.1
 - uvicorn==0.24.0
 - sqlalchemy==2.0.23
@@ -64,10 +65,12 @@ src/
 ### Database Models
 
 **User** (src/models.py:10)
+
 - Authentication with email/password_hash
 - Timestamps: created_at, updated_at
 
 **BlogPost** (src/models.py:22)
+
 - Fields: id, title, description, post_item_image, directory_name
 - Directory naming: Zero-padded 4-digit format (0001, 0002, etc.)
 - Timestamps: created_at, updated_at
@@ -75,16 +78,19 @@ src/
 ### Authentication System
 
 **JWT Configuration** (src/auth.py:27)
+
 - Tokens never expire (by design)
 - Algorithm: HS256
 - Subject claim: user email
 - HTTPBearer security scheme
 
 **Password Hashing** (src/auth.py:37)
+
 - Bcrypt with 72-byte truncation limit
 - Important: Passwords are truncated to 72 bytes before hashing/verification
 
 **Protected Endpoints**
+
 - POST /create-post
 - PATCH /update-post/{post_id}
 - DELETE /blog/{post_id}
@@ -96,12 +102,14 @@ Use `get_current_user` dependency for authentication.
 ### Blog Post System
 
 **File Storage Architecture**
+
 - Blog posts stored in `PATH_BLOG/posts/{directory_name}/`
 - Each post requires `post.md` file
 - Static assets (images, etc.) stored alongside markdown
 - Static files served via FastAPI StaticFiles at `/posts`
 
 **ZIP Upload Processing** (src/routers/blog.py:32)
+
 1. Validates ZIP file format
 2. Creates BlogPost record (gets auto-incremented ID)
 3. Generates zero-padded directory name from ID
@@ -111,23 +119,27 @@ Use `get_current_user` dependency for authentication.
 7. On failure: cleans up database record and filesystem directory
 
 **Directory Name Format**
+
 - Generated from post ID with zero-padding: `f"{post.id:04d}"`
 - Examples: 0001, 0002, 0143
 
 ### Downloads System
 
 **File Storage Architecture**
+
 - Downloadable files stored in `PATH_PROJECT_RESOURCES/downloadable/`
 - Files served via GET endpoint: `/downloads/{filename}`
 - No authentication required (public downloads)
 
 **Security Features** (src/routers/downloads.py)
+
 - Directory traversal prevention: blocks `..`, `/`, `\` in filenames
 - Path validation: ensures resolved path stays within downloadable directory
 - File existence check: returns 404 if file not found
 - File type check: only serves actual files (not directories)
 
 **Behavior:**
+
 - Returns files with `application/octet-stream` MIME type
 - Original filename preserved in response
 - Comprehensive logging of download requests and security violations
@@ -135,17 +147,20 @@ Use `get_current_user` dependency for authentication.
 ### Admin System
 
 **Database Backup & Restore**
+
 - Endpoints: `/admin/database/backup`, `/admin/database/restore`
 - Both endpoints require JWT authentication
 - Used for database backup, disaster recovery, and data migration
 
 **Backup Operation** (src/routers/admin.py)
+
 - Generates ZIP file containing CSV exports of all tables (User, BlogPost)
 - Returns ZIP directly as download (not saved to server)
 - Filename format: `db_backup_personalweb03_YYYYMMDD_HHMMSS.zip`
 - Includes all table fields and timestamps
 
 **Restore Operation** (src/routers/admin.py)
+
 - Accepts ZIP file containing CSV backups
 - **Appends** data to existing tables (does not replace)
 - ID preservation: Uses IDs from CSV files
@@ -157,6 +172,7 @@ Use `get_current_user` dependency for authentication.
 - Comprehensive logging of all operations and conflicts
 
 **Behavior:**
+
 - Backup creates in-memory ZIP for immediate download
 - Restore commits each table separately
 - Rollback on errors during restore
@@ -165,9 +181,10 @@ Use `get_current_user` dependency for authentication.
 ### Environment Variables
 
 Required in `.env`:
+
 - `NAME_APP` - Application name (default: PersonalWeb03API)
 - `PATH_BLOG` - Absolute path to blog storage directory (must contain posts/ subdirectory)
-- `PATH_PROJECT_RESOURCES` - Absolute path to project resources directory (must contain downloadable/ and hero-section/ subdirectories)
+- `PATH_PROJECT_RESOURCES` - Absolute path to project resources directory (must contain downloadable/ and services-data/ subdirectories)
 - `NAME_DB` - SQLite database filename
 - `PATH_DATABASE` - Absolute path to database directory
 - `JWT_SECRET_KEY` - Secret key for JWT signing (use long random string)
@@ -180,6 +197,7 @@ Database tables are created automatically on application startup via the `@app.o
 ### Logging
 
 Comprehensive logging throughout application:
+
 - Log level: INFO
 - Outputs to: console + `personalweb03_api.log`
 - Format: timestamp - name - level - message
@@ -187,6 +205,7 @@ Comprehensive logging throughout application:
 ### API Documentation
 
 Interactive documentation available when running:
+
 - Swagger UI: http://localhost:8000/docs
 - ReDoc: http://localhost:8000/redoc
 

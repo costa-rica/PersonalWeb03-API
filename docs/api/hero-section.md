@@ -15,6 +15,7 @@ curl -X GET http://localhost:8000/hero-section/data
 **Response Examples:**
 
 Success (200 OK):
+
 ```json
 {
   "up_to_lately": {
@@ -39,6 +40,7 @@ Success (200 OK):
 ```
 
 Error - Files not found (404 Not Found):
+
 ```json
 {
   "detail": "Activities summary file not found"
@@ -46,6 +48,7 @@ Error - Files not found (404 Not Found):
 ```
 
 Error - Server error (500 Internal Server Error):
+
 ```json
 {
   "detail": "Error reading project time entries"
@@ -61,7 +64,8 @@ Error - Server error (500 Internal Server Error):
 - `toggl_table[].total_hours` - Total hours spent on project
 
 **Behavior:**
-- Reads text from `{PATH_PROJECT_RESOURCES}/hero-section/last-7-days-activities-summary.md`
-- Parses CSV from `{PATH_PROJECT_RESOURCES}/hero-section/project_time_entries.csv`
+
+- Reads text from `{PATH_PROJECT_RESOURCES}/services-data/last-7-days-activities-summary.md`
+- Parses CSV from `{PATH_PROJECT_RESOURCES}/services-data/project_time_entries.csv`
 - Projects are automatically sorted alphabetically by name
 - Date extracted from CSV's `datetime_collected` field (first row)

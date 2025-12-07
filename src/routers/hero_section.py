@@ -37,7 +37,7 @@ def get_hero_section_data():
     """
     logger.info("Fetching hero section data")
 
-    hero_section_dir = Path(PATH_PROJECT_RESOURCES) / "hero-section"
+    hero_section_dir = Path(PATH_PROJECT_RESOURCES) / "services-data"
 
     # Read up_to_lately text from markdown file
     md_file_path = hero_section_dir / "last-7-days-activities-summary.md"
