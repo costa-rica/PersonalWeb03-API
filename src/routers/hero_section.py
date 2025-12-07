@@ -2,6 +2,7 @@
 
 import os
 import csv
+import json
 import logging
 from pathlib import Path
 from datetime import datetime
@@ -39,20 +40,31 @@ def get_hero_section_data():
 
     hero_section_dir = Path(PATH_PROJECT_RESOURCES) / "services-data"
 
-    # Read up_to_lately text from markdown file
-    md_file_path = hero_section_dir / "last-7-days-activities-summary.md"
-    if not md_file_path.exists():
-        logger.error(f"Markdown file not found: {md_file_path}")
+    # Read up_to_lately text and date from JSON file
+    json_file_path = hero_section_dir / "left-off-7-day-summary.json"
+    if not json_file_path.exists():
+        logger.error(f"JSON file not found: {json_file_path}")
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Activities summary file not found"
         )
 
     try:
-        up_to_lately_text = md_file_path.read_text(encoding='utf-8').strip()
-        logger.debug(f"Read {len(up_to_lately_text)} characters from markdown file")
+        with open(json_file_path, 'r', encoding='utf-8') as jsonfile:
+            summary_data = json.load(jsonfile)
+        
+        up_to_lately_text = summary_data.get('summary', '').strip()
+        # Parse datetime_summary and extract just the date portion
+        datetime_str = summary_data.get('datetime_summary', '')
+        if datetime_str:
+            dt = datetime.strptime(datetime_str, '%Y-%m-%d %H:%M:%S')
+            collection_date = dt.strftime('%Y-%m-%d')
+        else:
+            collection_date = ''
+        
+        logger.debug(f"Read summary from JSON: {len(up_to_lately_text)} characters")
     except Exception as e:
-        logger.error(f"Error reading markdown file: {e}")
+        logger.error(f"Error reading JSON file: {e}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Error reading activities summary"
@@ -69,7 +81,6 @@ def get_hero_section_data():
 
     try:
         toggl_items = []
-        collection_date = None
 
         with open(csv_file_path, 'r', encoding='utf-8') as csvfile:
             reader = csv.DictReader(csvfile)
@@ -77,15 +88,8 @@ def get_hero_section_data():
                 # Parse project data
                 toggl_items.append(TogglTableItem(
                     project_name=row['project_name'],
-                    total_hours=float(row['total_hours'])
+                    total_hours=float(row['hours_worked'])
                 ))
-
-                # Extract date from first row (all rows have same datetime_collected)
-                if collection_date is None and 'datetime_collected' in row:
-                    # Parse datetime and extract just the date portion
-                    datetime_str = row['datetime_collected']
-                    dt = datetime.strptime(datetime_str, '%Y-%m-%d %H:%M:%S')
-                    collection_date = dt.strftime('%Y-%m-%d')
 
         logger.info(f"Parsed {len(toggl_items)} projects from CSV")
 
