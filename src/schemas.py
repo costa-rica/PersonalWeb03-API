@@ -135,7 +135,7 @@ class UpToLately(BaseModel):
     """Schema for up_to_lately section."""
 
     text: str
-    date: str
+    datetime_summary: str
 
 
 class HeroSectionData(BaseModel):

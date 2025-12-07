@@ -54,13 +54,8 @@ def get_hero_section_data():
             summary_data = json.load(jsonfile)
         
         up_to_lately_text = summary_data.get('summary', '').strip()
-        # Parse datetime_summary and extract just the date portion
-        datetime_str = summary_data.get('datetime_summary', '')
-        if datetime_str:
-            dt = datetime.strptime(datetime_str, '%Y-%m-%d %H:%M:%S')
-            collection_date = dt.strftime('%Y-%m-%d')
-        else:
-            collection_date = ''
+        # Get the full datetime_summary from JSON
+        datetime_summary = summary_data.get('datetime_summary', '')
         
         logger.debug(f"Read summary from JSON: {len(up_to_lately_text)} characters")
     except Exception as e:
@@ -108,7 +103,7 @@ def get_hero_section_data():
     response = HeroSectionData(
         up_to_lately=UpToLately(
             text=up_to_lately_text,
-            date=collection_date or ""
+            datetime_summary=datetime_summary
         ),
         toggl_table=toggl_items
     )

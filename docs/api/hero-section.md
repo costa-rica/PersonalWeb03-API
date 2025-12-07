@@ -20,7 +20,7 @@ Success (200 OK):
 {
   "up_to_lately": {
     "text": "Working on PersonalWeb03 API development and documentation improvements. Implemented new hero section endpoint with Toggl integration.",
-    "date": "2025-12-01"
+    "datetime_summary": "2025-12-07 13:12:32"
   },
   "toggl_table": [
     {
@@ -58,7 +58,7 @@ Error - Server error (500 Internal Server Error):
 **Response Fields:**
 
 - `up_to_lately.text` - Summary content from `left-off-7-day-summary.json` (`summary` field)
-- `up_to_lately.date` - Collection date from JSON (`datetime_summary` field)
+- `up_to_lately.datetime_summary` - Full datetime from JSON (`datetime_summary` field)
 - `toggl_table` - Array of project entries sorted alphabetically by project name
 - `toggl_table[].project_name` - Name of the project
 - `toggl_table[].total_hours` - Total hours spent on project
