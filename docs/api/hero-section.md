@@ -57,15 +57,15 @@ Error - Server error (500 Internal Server Error):
 
 **Response Fields:**
 
-- `up_to_lately.text` - Content from `last-7-days-activities-summary.md`
-- `up_to_lately.date` - Collection date from CSV data
+- `up_to_lately.text` - Summary content from `left-off-7-day-summary.json` (`summary` field)
+- `up_to_lately.date` - Collection date from JSON (`datetime_summary` field)
 - `toggl_table` - Array of project entries sorted alphabetically by project name
 - `toggl_table[].project_name` - Name of the project
 - `toggl_table[].total_hours` - Total hours spent on project
 
 **Behavior:**
 
-- Reads text from `{PATH_PROJECT_RESOURCES}/services-data/last-7-days-activities-summary.md`
+- Reads summary and date from `{PATH_PROJECT_RESOURCES}/services-data/left-off-7-day-summary.json`
 - Parses CSV from `{PATH_PROJECT_RESOURCES}/services-data/project_time_entries.csv`
 - Projects are automatically sorted alphabetically by name
-- Date extracted from CSV's `datetime_collected` field (first row)
+- CSV uses `hours_worked` column for time tracking data
