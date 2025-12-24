@@ -1,7 +1,6 @@
 """Authentication router for user registration and login."""
 
 import os
-import logging
 from datetime import datetime, timedelta
 from collections import deque
 from pathlib import Path
@@ -10,14 +9,12 @@ from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, EmailStr
 from jose import jwt, JWTError
+from loguru import logger
 
 from src.database import get_db
 from src.models import User
 from src.schemas import UserRegister, UserLogin, Token
 from src.auth import hash_password, verify_password, create_access_token
-
-# Configure logging
-logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 

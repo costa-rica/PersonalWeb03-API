@@ -1,19 +1,16 @@
 """Database configuration and session management."""
 
 import os
-import logging
 from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from dotenv import load_dotenv
+from loguru import logger
 
 from src.models import Base, User
 
 # Load environment variables
 load_dotenv()
-
-# Configure logging
-logger = logging.getLogger(__name__)
 
 # Get database configuration from environment
 PATH_DATABASE = os.getenv("PATH_DATABASE")

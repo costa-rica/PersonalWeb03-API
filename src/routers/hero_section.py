@@ -3,19 +3,16 @@
 import os
 import csv
 import json
-import logging
 from pathlib import Path
 from datetime import datetime
 from fastapi import APIRouter, HTTPException, status
 from dotenv import load_dotenv
+from loguru import logger
 
 from src.schemas import HeroSectionData, UpToLately, TogglTableItem
 
 # Load environment variables
 load_dotenv()
-
-# Configure logging
-logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/hero-section", tags=["Hero Section"])
 

@@ -1,17 +1,14 @@
 """Downloads router for serving downloadable files."""
 
 import os
-import logging
 from pathlib import Path
 from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import FileResponse
 from dotenv import load_dotenv
+from loguru import logger
 
 # Load environment variables
 load_dotenv()
-
-# Configure logging
-logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/downloads", tags=["Downloads"])
 

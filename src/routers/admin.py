@@ -2,20 +2,17 @@
 
 import csv
 import io
-import logging
 import zipfile
 from datetime import datetime, date
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
+from loguru import logger
 
 from src.database import get_db
 from src.models import User, BlogPost
 from src.auth import get_current_user
-
-# Configure logging
-logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/admin", tags=["Admin"])
 

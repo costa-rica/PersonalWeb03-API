@@ -1,7 +1,6 @@
 """Blog router for managing blog posts."""
 
 import os
-import logging
 import zipfile
 import shutil
 from pathlib import Path
@@ -9,6 +8,7 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File, Form
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
+from loguru import logger
 
 from src.database import get_db
 from src.models import BlogPost, User
@@ -17,9 +17,6 @@ from src.auth import get_current_user
 
 # Load environment variables
 load_dotenv()
-
-# Configure logging
-logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["Blog"])
 

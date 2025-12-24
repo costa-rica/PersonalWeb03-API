@@ -7,24 +7,44 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
+from loguru import logger
 
 from src.database import init_db, seed_admin_user
 from src.routers import auth, blog, hero_section, downloads, admin
+from src.logging_config import configure_logging
 
 # Load environment variables
 load_dotenv()
 
 # Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler('personalweb03_api.log')
-    ]
-)
+configure_logging()
 
-logger = logging.getLogger(__name__)
+
+# Intercept standard logging to redirect to loguru
+class InterceptHandler(logging.Handler):
+    """Intercept standard logging messages and redirect to loguru."""
+
+    def emit(self, record):
+        # Get corresponding Loguru level if it exists
+        try:
+            level = logger.level(record.levelname).name
+        except ValueError:
+            level = record.levelno
+
+        # Find caller from where originated the logged message
+        frame, depth = logging.currentframe(), 2
+        while frame.f_code.co_filename == logging.__file__:
+            frame = frame.f_back
+            depth += 1
+
+        logger.opt(depth=depth, exception=record.exc_info).log(level, record.getMessage())
+
+
+# Replace standard logging handlers with InterceptHandler
+logging.getLogger("uvicorn").handlers = [InterceptHandler()]
+logging.getLogger("uvicorn.access").handlers = [InterceptHandler()]
+logging.getLogger("uvicorn.error").handlers = [InterceptHandler()]
+logging.getLogger("fastapi").handlers = [InterceptHandler()]
 
 # Get configuration from environment
 PATH_BLOG = os.getenv("PATH_BLOG")

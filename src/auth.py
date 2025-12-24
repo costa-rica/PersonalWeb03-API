@@ -1,7 +1,6 @@
 """Authentication utilities for JWT and password hashing."""
 
 import os
-import logging
 from typing import Optional
 from datetime import datetime
 from jose import JWTError, jwt
@@ -10,15 +9,13 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
+from loguru import logger
 
 from src.database import get_db
 from src.models import User
 
 # Load environment variables
 load_dotenv()
-
-# Configure logging
-logger = logging.getLogger(__name__)
 
 # Password hashing context
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
